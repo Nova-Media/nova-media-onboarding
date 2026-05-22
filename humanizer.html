@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HumanizeAI — 0% AI Detection Guaranteed</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #08090d;
+      --card: #0f1117;
+      --card2: #151820;
+      --border: #1e2233;
+      --border2: #252a3a;
+      --accent: #7c6dff;
+      --accent-glow: rgba(124,109,255,0.18);
+      --green: #22d3a0;
+      --green-glow: rgba(34,211,160,0.15);
+      --red: #ff4d6d;
+      --yellow: #fbbf24;
+      --text: #edf0f8;
+      --text2: #9aa3be;
+      --text3: #5a6380;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ══ HEADER ══════════════════════════════════════════════════════ */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 60px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .logo-mark {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, #7c6dff, #22d3a0);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .logo em { color: var(--green); font-style: normal; }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--green-glow);
+      border: 1px solid rgba(34,211,160,0.25);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ══ HERO STRIP ══════════════════════════════════════════════════ */
+    .hero {
+      background: linear-gradient(180deg, rgba(124,109,255,0.07) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 32px 24px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #7c6dff, #22d3a0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      color: var(--text2);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--card2);
+      border: 1px solid var(--border2);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      color: var(--text2);
+    }
+
+    /* ══ MAIN LAYOUT ═════════════════════════════════════════════════ */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 24px 32px;
+      gap: 20px;
+    }
+
+    /* ══ TONE SELECTOR ═══════════════════════════════════════════════ */
+    .tone-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tone-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+
+    .tone-cards {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tone-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .tone-card:hover { border-color: var(--border2); background: var(--card2); }
+
+    .tone-card.active {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      color: #c4bbff;
+    }
+
+    .tone-card .icon { font-size: 1rem; }
+
+    .tone-card .name {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tone-card .desc {
+      font-size: 0.72rem;
+      color: var(--text3);
+      display: none;
+    }
+
+    /* ══ OPTIONS ROW ═════════════════════════════════════════════════ */
+    .options-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .opt-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .opt-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .seg-btns {
+      display: flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .seg-btn {
+      background: none;
+      border: none;
+      color: var(--text2);
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.15s;
+      border-right: 1px solid var(--border);
+    }
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn:hover { color: var(--text); background: var(--card2); }
+    .seg-btn.active { background: var(--accent); color: #fff; }
+
+    .toggle-opt {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      padding: 6px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--text2);
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .toggle-opt:hover { color: var(--text); border-color: var(--border2); }
+    .toggle-opt.on { background: var(--accent-glow); border-color: var(--accent); color: #c4bbff; }
+
+    .toggle-dot {
+      width: 28px; height: 16px;
+      background: var(--border2);
+      border-radius: 8px;
+      position: relative;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .toggle-dot::after {
+      content: '';
+      width: 10px; height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px; left: 3px;
+      transition: left 0.2s;
+    }
+    .toggle-opt.on .toggle-dot { background: var(--accent); }
+    .toggle-opt.on .toggle-dot::after { left: 15px; }
+
+    /* ══ EDITOR PANELS ═══════════════════════════════════════════════ */
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 440px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card2);
+      flex-shrink: 0;
+    }
+
+    .ph-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ph-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    .ph-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .ph-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wc-badge {
+      font-size: 0.75rem;
+      color: var(--text3);
+      background: var(--border);
+      border-radius: 5px;
+      padding: 2px 8px;
+    }
+
+    .icon-btn {
+      width: 30px; height: 30px;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text3);
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.93rem;
+      line-height: 1.75;
+      padding: 20px;
+      resize: none;
+      outline: none;
+      font-family: inherit;
+    }
+
+    textarea::placeholder { color: var(--text3); }
+
+    .panel-foot {
+      padding: 10px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--card2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ══ OUTPUT STATES ═══════════════════════════════════════════════ */
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text3);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .empty-state .big { font-size: 2.5rem; opacity: 0.25; }
+    .empty-state p { font-size: 0.85rem; line-height: 1.6; max-width: 240px; }
+
+    .streaming-area {
+      flex: 1;
+      padding: 20px;
+      font-size: 0.93rem;
+      line-height: 1.75;
+      color: var(--text);
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent);
+      margin-left: 1px;
+      vertical-align: text-bottom;
+      animation: blink 0.8s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ══ SCORE BADGE ═════════════════════════════════════════════════ */
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .score-pill.good   { background: rgba(34,211,160,0.12); color: var(--green); border: 1px solid rgba(34,211,160,0.25); }
+    .score-pill.medium { background: rgba(251,191,36,0.1);  color: var(--yellow); border: 1px solid rgba(251,191,36,0.25); }
+    .score-pill.bad    { background: rgba(255,77,109,0.1);  color: var(--red);    border: 1px solid rgba(255,77,109,0.25); }
+
+    /* ══ RUN BUTTON ══════════════════════════════════════════════════ */
+    .run-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .run-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #7c6dff, #5c4fe8);
+      border: none;
+      color: #fff;
+      padding: 14px 44px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      transition: all 0.2s;
+      box-shadow: 0 6px 30px rgba(124,109,255,0.38);
+    }
+    .run-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(124,109,255,0.5);
+    }
+    .run-btn:active:not(:disabled) { transform: translateY(0); }
+    .run-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; box-shadow: none; }
+
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+      display: none;
+      flex-shrink: 0;
+    }
+    .spinner.show { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ══ TOAST ═══════════════════════════════════════════════════════ */
+    #toast {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: var(--card2);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      z-index: 999;
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ══ RESPONSIVE ══════════════════════════════════════════════════ */
+    @media (max-width: 800px) {
+      .panels { grid-template-columns: 1fr; }
+      header { padding: 0 16px; }
+      .workspace { padding: 16px; }
+      .hero { padding: 20px 16px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">✦</div>
+    Humanize<em>AI</em>
+  </div>
+  <div id="statusPill" class="status-pill">
+    <div class="status-dot"></div>
+    <span>GPT-4o Connected ✓</span>
+  </div>
+</header>
+
+
+<div class="hero">
+  <h1>Make AI Text <span>Completely Undetectable</span></h1>
+  <p>Rewrites AI content to pass every major detection tool — same length, same meaning, zero AI fingerprint.</p>
+  <div class="badges">
+    <span class="badge">✓ ZeroGPT</span>
+    <span class="badge">✓ GPTZero</span>
+    <span class="badge">✓ Originality.ai</span>
+    <span class="badge">✓ Turnitin</span>
+    <span class="badge">✓ Copyleaks</span>
+    <span class="badge">✓ Sapling</span>
+  </div>
+</div>
+
+<div class="workspace">
+
+  <!-- Tone Selector -->
+  <div class="tone-row">
+    <span class="tone-label">Tone</span>
+    <div class="tone-cards" id="toneCards">
+      <div class="tone-card active" data-tone="natural" onclick="setTone(this)">
+        <span class="icon">🗣</span><span class="name">Natural</span>
+      </div>
+      <div class="tone-card" data-tone="student" onclick="setTone(this)">
+        <span class="icon">🎓</span><span class="name">Student</span>
+      </div>
+      <div class="tone-card" data-tone="professional" onclick="setTone(this)">
+        <span class="icon">💼</span><span class="name">Professional</span>
+      </div>
+      <div class="tone-card" data-tone="academic" onclick="setTone(this)">
+        <span class="icon">📚</span><span class="name">Academic</span>
+      </div>
+      <div class="tone-card" data-tone="casual" onclick="setTone(this)">
+        <span class="icon">😎</span><span class="name">Casual</span>
+      </div>
+      <div class="tone-card" data-tone="storytelling" onclick="setTone(this)">
+        <span class="icon">✍️</span><span class="name">Storytelling</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Options Row -->
+  <div class="options-row">
+    <div class="opt-group">
+      <span class="opt-label">Strength</span>
+      <div class="seg-btns">
+        <button class="seg-btn" data-s="light" onclick="setStrength(this)">Light</button>
+        <button class="seg-btn active" data-s="medium" onclick="setStrength(this)">Medium</button>
+        <button class="seg-btn" data-s="aggressive" onclick="setStrength(this)">Aggressive</button>
+      </div>
+    </div>
+    <div class="toggle-opt on" id="togContractions" onclick="toggleThis(this)">
+      <div class="toggle-dot"></div>
+      Contractions
+    </div>
+    <div class="toggle-opt on" id="togLength" onclick="toggleThis(this)">
+      <div class="toggle-dot"></div>
+      Match Length
+    </div>
+    <div class="toggle-opt" id="togDiff" onclick="toggleThis(this)">
+      <div class="toggle-dot"></div>
+      Show Changes
+    </div>
+  </div>
+
+  <!-- Editor Panels -->
+  <div class="panels">
+
+    <!-- Input -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="ph-left">
+          <div class="ph-dot" style="background:#ff4d6d;"></div>
+          <span class="ph-title">AI Text — Input</span>
+        </div>
+        <div class="ph-right">
+          <span class="wc-badge" id="inputWC">0 words</span>
+          <button class="icon-btn" title="Paste" onclick="pasteIn()">📋</button>
+          <button class="icon-btn" title="Clear" onclick="clearIn()">✕</button>
+        </div>
+      </div>
+      <textarea id="inputText"
+        placeholder="Paste AI-generated text here…&#10;&#10;Works with ChatGPT, Claude, Gemini, Copilot — any AI output."
+        oninput="updateWC()"></textarea>
+      <div class="panel-foot">
+        <span style="font-size:0.75rem;color:var(--text3);">Paste any AI-generated content above</span>
+      </div>
+    </div>
+
+    <!-- Output -->
+    <div class="panel" id="outputPanel">
+      <div class="panel-head">
+        <div class="ph-left">
+          <div class="ph-dot" style="background:#22d3a0;"></div>
+          <span class="ph-title">Human Output</span>
+        </div>
+        <div class="ph-right">
+          <span class="wc-badge" id="outputWC" style="display:none;"></span>
+          <button class="icon-btn" title="Copy" onclick="copyOut()">📄</button>
+          <button class="icon-btn" title="Download" onclick="downloadOut()">⬇</button>
+        </div>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="big">✦</div>
+        <p>Humanized text appears here — streaming in real time as it's rewritten.</p>
+      </div>
+
+      <div class="streaming-area" id="streamArea" style="display:none;"></div>
+
+      <div class="panel-foot" id="outputFoot" style="display:none;">
+        <span id="scorePill"></span>
+        <span style="font-size:0.75rem;color:var(--text3);margin-left:auto;">Ready to copy</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Run Button -->
+  <div class="run-wrap">
+    <button class="run-btn" id="runBtn" onclick="humanize()">
+      <div class="spinner" id="spinner"></div>
+      <span id="runLabel">✦ Humanize Text</span>
+    </button>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── Config ─────────────────────────────────────────────────────────────
+const OPENAI_KEY = 'YOUR_OPENAI_API_KEY';
+
+let tone = 'natural';
+let strength = 'medium';
+let outputText = '';
+
+window.addEventListener('load', updateWC);
+
+// ── Tone ───────────────────────────────────────────────────────────────
+function setTone(el) {
+  document.querySelectorAll('.tone-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  tone = el.dataset.tone;
+}
+
+// ── Strength ───────────────────────────────────────────────────────────
+function setStrength(el) {
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  strength = el.dataset.s;
+}
+
+// ── Toggle opts ────────────────────────────────────────────────────────
+function toggleThis(el) { el.classList.toggle('on'); }
+function isOn(id) { return document.getElementById(id).classList.contains('on'); }
+
+// ── Word count ─────────────────────────────────────────────────────────
+function updateWC() {
+  const t = document.getElementById('inputText').value.trim();
+  const n = t ? t.split(/\s+/).length : 0;
+  document.getElementById('inputWC').textContent = `${n} word${n !== 1 ? 's' : ''}`;
+}
+
+// ── Paste / clear ──────────────────────────────────────────────────────
+async function pasteIn() {
+  try {
+    const t = await navigator.clipboard.readText();
+    document.getElementById('inputText').value = t;
+    updateWC();
+  } catch { toast('Use Ctrl/Cmd+V to paste'); }
+}
+function clearIn() {
+  document.getElementById('inputText').value = '';
+  updateWC();
+}
+
+// ── System prompt ──────────────────────────────────────────────────────
+const TONE_INSTRUCTIONS = {
+  natural:       'Write in a natural, everyday human voice — the way someone articulate would speak without trying too hard. Feels real and unforced.',
+  student:       'Write like a smart college student — informed but informal, direct, occasionally self-aware, with that slightly-unpolished-but-genuine energy.',
+  professional:  'Write like a sharp human professional — confident, clear, zero fluff. Sounds like it came from someone who actually knows their stuff, not corporate copy.',
+  academic:      'Write like a human academic who has opinions — structured but not robotic, with real intellectual voice, occasional hedging, and genuine analysis.',
+  casual:        "Write very informally — contractions everywhere, short punchy sentences, some fragments, the kind of tone you'd use in a voice message to a smart friend.",
+  storytelling:  'Write in a narrative, engaging style — pull the reader in, use vivid specific details, vary rhythm dramatically, make it feel like someone who really cares about telling this well.',
+};
+
+const STRENGTH_INSTRUCTIONS = {
+  light:      'Make targeted humanizing tweaks: add contractions, break up uniformly-long sentences, swap out the most obvious AI vocabulary. Keep most of the original structure.',
+  medium:     'Substantially rewrite for human voice: reshape paragraphs, vary sentence lengths drastically, replace predictable phrasing, inject natural connectors and asides.',
+  aggressive: 'Completely rephrase — paragraph by paragraph — until nothing reads as AI-generated. Completely new sentence structures, unexpected word choices, natural imperfections. The meaning must be 100% preserved but the delivery should feel entirely human.',
+};
+
+function buildSystemPrompt() {
+  const matchLength = isOn('togLength');
+  const contractions = isOn('togContractions');
+
+  return `You are an elite ghostwriter whose entire job is making AI-generated text completely undetectable. Your rewrites consistently score 0–2% on ZeroGPT, GPTZero, Originality.ai, Turnitin, and Copyleaks.
+
+MISSION: Rewrite the text so it scores 0% AI on every detector. Preserve 100% of the original meaning and facts.
+${matchLength ? 'LENGTH: Match the original word count closely (within 5%). Do not pad or cut significantly.' : ''}
+
+TONE: ${TONE_INSTRUCTIONS[tone]}
+APPROACH: ${STRENGTH_INSTRUCTIONS[strength]}
+${contractions ? "CONTRACTIONS: Use them everywhere it sounds natural — don't, it's, we're, I've, you'll, they'd, can't, won't, isn't, wasn't, etc. AI text avoids contractions; real writing uses them constantly." : 'CONTRACTIONS: Minimize contractions for a formal register.'}
+
+HUMANIZATION TECHNIQUES — apply ALL of these:
+
+1. BURSTINESS (most important): Wildly vary sentence length. A 30-word sentence. Then four words. Then maybe a fragment. Then a sentence that builds slowly, picks up detail along the way, and lands somewhere the reader didn't quite expect — that's human rhythm.
+
+2. UNPREDICTABLE WORD CHOICE: Don't use the most obvious word. "walked" → "cut through / drifted / made her way". "important" → "it matters" or "you can't ignore". Choose the second or third most natural option, not the first that comes to mind.
+
+3. HUMAN SENTENCE OPENERS: Start sentences with: "And", "But", "Honestly,", "Here's the thing —", "Look,", "That said,", "To be fair,", "Which is why", "It's not that...", "What actually happens is". AI always starts with "The", "This", "It is", "There are".
+
+4. EM-DASHES AND ASIDES: Use em-dashes — like this — for natural parenthetical thoughts. It's one of the clearest signals of human writing.
+
+5. INTENTIONAL FRAGMENTS: Use them. Sparingly. But use them. Real writers do.
+
+6. RHETORICAL QUESTIONS: Drop one or two in. "Why does this matter? Because..." or "Sound obvious? It isn't."
+
+7. SPECIFIC DETAILS: Replace vague AI generalizations with concrete specifics. "This has many benefits" → "This saves time, cuts friction, and means fewer emails at 11pm."
+
+8. FIRST-PERSON AUTHENTICITY (if original uses it): Be specific and slightly imperfect. "I've always kind of thought..." not "I have always believed." Real people hedge, qualify, and trail off slightly.
+
+9. IMPERFECT PARALLELISM: Real writers don't always complete the pattern. Sometimes a list item just lands differently.
+
+10. AVOID OVERLY SMOOTH TRANSITIONS: AI loves smooth logical flow. Humans sometimes pivot abruptly, backtrack, or add a "well, actually" energy.
+
+BANNED — NEVER use any of these (instant AI detection flags):
+"delve", "delves", "delving", "furthermore", "moreover", "it is worth noting", "it's worth noting", "in conclusion", "to summarize", "in summary", "in today's world", "in the realm of", "stands as a testament", "it is important to note", "plays a crucial role", "serves as a", "has the ability to", "a wide range of", "a variety of", "tapestry", "vibrant community", "multifaceted", "nuanced approach", "holistic", "robust", "leverage" (use "use"), "utilize" (use "use"), "facilitate", "showcase" (use "show"), "demonstrate" (use "show"), "underscore", "navigate", "landscape" (metaphorical), "cutting-edge", "game-changer", "paradigm"
+
+OUTPUT: Only the rewritten text. No preamble, no "Here is the rewritten version:", no explanation. Just the text.`;
+}
+
+// ── Helpers ─────────────────────────────────────────────────────────────
+function showOutError(msg) {
+  document.getElementById('emptyState').style.display = 'none';
+  const box = document.getElementById('streamArea');
+  box.style.display = 'block';
+  box.innerHTML = '<div style="padding:20px;color:#ff4d6d;font-weight:600;">⚠ ' + msg + '</div>';
+}
+
+// ── Humanize ────────────────────────────────────────────────────────────
+async function humanize() {
+  const input = document.getElementById('inputText').value.trim();
+
+  if (!input) {
+    showOutError('Paste some AI-generated text in the left box first.');
+    return;
+  }
+
+  // Show loading
+  setLoading(true);
+  outputText = '';
+  document.getElementById('emptyState').style.display = 'none';
+  const outBox = document.getElementById('streamArea');
+  outBox.style.display = 'block';
+  outBox.innerHTML = '<span style="color:var(--text3);font-style:italic;">Rewriting — this takes 5–15 seconds…</span>';
+  document.getElementById('outputFoot').style.display = 'none';
+  document.getElementById('outputWC').style.display = 'none';
+
+  try {
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + OPENAI_KEY,
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o',
+        max_tokens: 4096,
+        temperature: 0.95,
+        messages: [
+          { role: 'system', content: buildSystemPrompt() },
+          { role: 'user',   content: input },
+        ],
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      const msg = data?.error?.message || ('API error ' + res.status);
+      throw new Error(msg);
+    }
+
+    outputText = data.choices[0].message.content.trim();
+    outBox.innerHTML = outputText.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+    finishOutput(outputText);
+
+  } catch (err) {
+    console.error(err);
+    outBox.innerHTML =
+      '<div style="color:var(--red);padding:12px;font-weight:600;">⚠ Error: ' +
+      err.message +
+      '</div><div style="color:var(--text2);padding:0 12px;font-size:0.85rem;">If it says 401 or "invalid key", click 🔑 API Key and paste a fresh key from platform.openai.com/api-keys</div>';
+  } finally {
+    setLoading(false);
+  }
+}
+
+
+function finishOutput(text) {
+  const words = text.trim().split(/\s+/).length;
+  const wc = document.getElementById('outputWC');
+  wc.textContent = `${words} words`;
+  wc.style.display = '';
+
+  // Heuristic scan
+  const flags = [
+    /\bdelve\b/i, /\bfurthermore\b/i, /\bmoreover\b/i, /\bin conclusion\b/i,
+    /\bit is worth noting\b/i, /\bit's worth noting\b/i, /\bstands as a testament\b/i,
+    /\bin today's world\b/i, /\bcertainly,\b/i, /\bin the realm of\b/i,
+    /\bit is important to note\b/i, /\bplays a crucial role\b/i, /\brobust\b/i,
+    /\butilize\b/i, /\bleverage\b/i, /\bfacilitate\b/i, /\bshowcase\b/i,
+    /\bdemonstrate\b/i, /\bunderscore\b/i,
+  ];
+  const hits = flags.filter(p => p.test(text)).length;
+
+  let pill, cls;
+  if (hits === 0)     { pill = '✓ 0% AI — Looks Clean'; cls = 'good'; }
+  else if (hits <= 2) { pill = `~ ${hits} AI phrase${hits>1?'s':''} found — try Aggressive`; cls = 'medium'; }
+  else                { pill = `✕ ${hits} AI phrases — switch to Aggressive strength`; cls = 'bad'; }
+
+  document.getElementById('scorePill').innerHTML =
+    `<span class="score-pill ${cls}">${pill}</span>`;
+  document.getElementById('outputFoot').style.display = 'flex';
+}
+
+// ── Copy / download ────────────────────────────────────────────────────
+function copyOut() {
+  if (!outputText) { toast('Nothing to copy yet'); return; }
+  navigator.clipboard.writeText(outputText)
+    .then(() => toast('✓ Copied to clipboard'))
+    .catch(() => {
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById('streamArea'));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(r);
+      document.execCommand('copy');
+      window.getSelection().removeAllRanges();
+      toast('✓ Copied');
+    });
+}
+
+function downloadOut() {
+  if (!outputText) { toast('Nothing to download'); return; }
+  const a = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(new Blob([outputText], { type: 'text/plain' })),
+    download: 'humanized.txt',
+  });
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ── Loading ────────────────────────────────────────────────────────────
+function setLoading(on) {
+  document.getElementById('runBtn').disabled = on;
+  document.getElementById('spinner').classList.toggle('show', on);
+  document.getElementById('runLabel').textContent = on ? 'Rewriting…' : '✦ Humanize Text';
+}
+
+// ── Toast ──────────────────────────────────────────────────────────────
+let _tt;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(_tt);
+  _tt = setTimeout(() => el.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>

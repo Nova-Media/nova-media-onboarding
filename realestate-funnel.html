@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Out What Your Home Is Worth | [Agent Name]</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:   #1a3c5e;
+      --accent:  #c8973a;
+      --light:   #f5f7fa;
+      --text:    #1c2b3a;
+      --muted:   #6b7a8d;
+      --radius:  14px;
+      --shadow:  0 8px 40px rgba(0,0,0,.12);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(150deg, #0f2537 0%, #1a3c5e 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+    .page-header .logo {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .page-header h1 {
+      font-size: clamp(20px, 4vw, 30px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 560px;
+      padding: 36px 40px;
+    }
+    @media (max-width: 520px) { .card { padding: 24px 18px; } }
+
+    /* PROGRESS */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 5px;
+      background: #e4e9f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width .4s ease;
+    }
+    .progress-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* STEPS */
+    .step { display: none; animation: up .3s ease both; }
+    .step.active { display: block; }
+
+    @keyframes up {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .step h2 {
+      font-size: clamp(16px, 3vw, 21px);
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    /* OPTIONS */
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .options.col1 { grid-template-columns: 1fr; }
+
+    .option {
+      border: 2px solid #dce3ed;
+      border-radius: 10px;
+      padding: 13px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      user-select: none;
+      transition: border-color .18s, background .18s;
+    }
+    .option:hover { border-color: #a0b4cc; background: #f8fbff; }
+    .option.selected { border-color: var(--brand); background: #eef4fb; }
+
+    .dot {
+      width: 18px; height: 18px; min-width: 18px;
+      border-radius: 50%;
+      border: 2px solid #c5cdd8;
+      margin-top: 2px;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color .18s, background .18s;
+    }
+    .option.selected .dot { border-color: var(--brand); background: var(--brand); }
+    .option.selected .dot::after {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .opt-label strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .opt-label span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* TEXT INPUT */
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #dce3ed;
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+      margin-bottom: 24px;
+      transition: border-color .18s;
+    }
+    .text-input:focus { border-color: var(--brand); }
+    .text-input::placeholder { color: #aab4c2; }
+
+    /* BUTTONS */
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-navy  { background: var(--brand); color: #fff; }
+    .btn-gold  { background: var(--accent); color: #fff; }
+    .btn-navy:hover, .btn-gold:hover { opacity: .9; }
+    .btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      margin-top: 12px;
+      padding: 0;
+    }
+    .back:hover { color: var(--brand); }
+
+    /* BOOKING */
+    .book-header { text-align: center; margin-bottom: 22px; }
+    .book-icon {
+      width: 58px; height: 58px;
+      background: #eef4fb;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 14px;
+    }
+    .book-header h2 { font-size: clamp(17px, 3vw, 22px); color: var(--text); font-weight: 700; margin-bottom: 6px; }
+    .book-header p  { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    .pills {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      background: var(--light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      font-size: 11px;
+      background: #e0eaf5;
+      color: var(--brand);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .form { display: flex; flex-direction: column; gap: 12px; }
+    .form input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #dce3ed;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+      transition: border-color .18s;
+    }
+    .form input:focus { border-color: var(--brand); }
+    .form input::placeholder { color: #aab4c2; }
+
+    /* SUCCESS */
+    .success { text-align: center; padding: 12px 0; }
+    .check-circle {
+      width: 66px; height: 66px;
+      background: #d4edda;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 18px;
+    }
+    .success h2 { font-size: 21px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .success p  { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 22px; }
+    .calendly-placeholder {
+      background: var(--light);
+      border: 2px dashed #dce3ed;
+      border-radius: 10px;
+      padding: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .calendly-placeholder strong { color: var(--brand); }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="logo">[Agent Name] &nbsp;·&nbsp; Real Estate</div>
+    <h1>Find Out What Your Home Is Worth</h1>
+  </div>
+
+  <div class="card">
+
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">Step 1 of 6</div>
+    </div>
+
+    <!-- Q1: TIMELINE -->
+    <div class="step active" id="step-1">
+      <div class="eyebrow">Question 1 of 6</div>
+      <h2>When are you looking to sell?</h2>
+      <div class="options" id="opts-1">
+        <div class="option" data-value="ASAP (0–3 months)">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>ASAP</strong><span>0 – 3 months</span></div>
+        </div>
+        <div class="option" data-value="Soon (3–6 months)">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Soon</strong><span>3 – 6 months</span></div>
+        </div>
+        <div class="option" data-value="Planning Ahead (6–12 months)">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Planning Ahead</strong><span>6 – 12 months</span></div>
+        </div>
+        <div class="option" data-value="Just Exploring">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Just Exploring</strong><span>No set timeline</span></div>
+        </div>
+      </div>
+      <button class="btn btn-navy" id="next-1" disabled onclick="nextStep(1)">Next &rarr;</button>
+    </div>
+
+    <!-- Q2: PRICING -->
+    <div class="step" id="step-2">
+      <div class="eyebrow">Question 2 of 6</div>
+      <h2>What's the estimated value of your home?</h2>
+      <div class="options" id="opts-2">
+        <div class="option" data-value="Under $300K">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Under $300K</strong></div>
+        </div>
+        <div class="option" data-value="$300K – $500K">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>$300K – $500K</strong></div>
+        </div>
+        <div class="option" data-value="$500K – $750K">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>$500K – $750K</strong></div>
+        </div>
+        <div class="option" data-value="$750K+">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>$750K+</strong></div>
+        </div>
+      </div>
+      <button class="btn btn-navy" id="next-2" disabled onclick="nextStep(2)">Next &rarr;</button>
+      <button class="back" onclick="prevStep(2)">&#8592; Back</button>
+    </div>
+
+    <!-- Q3: LOCATION -->
+    <div class="step" id="step-3">
+      <div class="eyebrow">Question 3 of 6</div>
+      <h2>Where is the property located?</h2>
+      <input
+        class="text-input"
+        type="text"
+        id="locationInput"
+        placeholder="City, State or Zip Code"
+        oninput="onLocationInput()"
+        autocomplete="off"
+      />
+      <button class="btn btn-navy" id="next-3" disabled onclick="nextStep(3)">Next &rarr;</button>
+      <button class="back" onclick="prevStep(3)">&#8592; Back</button>
+    </div>
+
+    <!-- Q4: HOME READINESS -->
+    <div class="step" id="step-4">
+      <div class="eyebrow">Question 4 of 6</div>
+      <h2>Is your home ready to sell?</h2>
+      <div class="options col1" id="opts-4">
+        <div class="option" data-value="Yes — move-in ready">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Yes — move-in ready</strong><span>Clean, updated, great condition</span></div>
+        </div>
+        <div class="option" data-value="Needs minor updates">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Needs minor updates</strong><span>Small repairs or cosmetic touches</span></div>
+        </div>
+        <div class="option" data-value="Needs significant work">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Needs significant work</strong><span>Major repairs or renovations</span></div>
+        </div>
+        <div class="option" data-value="Not sure">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Not sure</strong><span>I'd love a professional opinion</span></div>
+        </div>
+      </div>
+      <button class="btn btn-navy" id="next-4" disabled onclick="nextStep(4)">Next &rarr;</button>
+      <button class="back" onclick="prevStep(4)">&#8592; Back</button>
+    </div>
+
+    <!-- Q5: PRIORITY -->
+    <div class="step" id="step-5">
+      <div class="eyebrow">Question 5 of 6</div>
+      <h2>What matters most when you sell?</h2>
+      <div class="options col1" id="opts-5">
+        <div class="option" data-value="Get the highest price">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Get the highest price</strong><span>Maximize what I walk away with</span></div>
+        </div>
+        <div class="option" data-value="Sell as fast as possible">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Sell as fast as possible</strong><span>Speed is the priority</span></div>
+        </div>
+        <div class="option" data-value="Stress-free process">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>A smooth, stress-free process</strong><span>No surprises, clear guidance</span></div>
+        </div>
+        <div class="option" data-value="Not sure yet">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Not sure yet</strong><span>I'd like expert advice</span></div>
+        </div>
+      </div>
+      <button class="btn btn-navy" id="next-5" disabled onclick="nextStep(5)">Next &rarr;</button>
+      <button class="back" onclick="prevStep(5)">&#8592; Back</button>
+    </div>
+
+    <!-- Q6: BUYING AFTER? -->
+    <div class="step" id="step-6">
+      <div class="eyebrow">Question 6 of 6</div>
+      <h2>Are you also planning to buy after you sell?</h2>
+      <div class="options col1" id="opts-6">
+        <div class="option" data-value="Yes — already looking">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Yes — I'm already looking</strong><span>Actively searching for a new home</span></div>
+        </div>
+        <div class="option" data-value="Yes — but haven't started">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Yes — but haven't started yet</strong><span>Planning to buy but not searching</span></div>
+        </div>
+        <div class="option" data-value="No — just selling">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>No — just selling</strong><span>Not planning to purchase</span></div>
+        </div>
+        <div class="option" data-value="Undecided">
+          <div class="dot"></div>
+          <div class="opt-label"><strong>Undecided</strong><span>Haven't thought that far ahead</span></div>
+        </div>
+      </div>
+      <button class="btn btn-navy" id="next-6" disabled onclick="nextStep(6)">See My Results &rarr;</button>
+      <button class="back" onclick="prevStep(6)">&#8592; Back</button>
+    </div>
+
+    <!-- BOOKING -->
+    <div class="step" id="step-7">
+      <div class="book-header">
+        <div class="book-icon">&#128197;</div>
+        <h2>You're a great fit — let's talk.</h2>
+        <p>Book your <strong>free 15-minute strategy call</strong> with [Agent Name] and find out exactly what your home could sell for.</p>
+      </div>
+
+      <div class="pills" id="summaryPills"></div>
+
+      <div class="form">
+        <input type="text"  id="bookName"  placeholder="Full Name" />
+        <input type="tel"   id="bookPhone" placeholder="Phone Number" />
+        <input type="email" id="bookEmail" placeholder="Email Address" />
+        <button class="btn btn-gold" onclick="submitBooking()">&#128222;&nbsp; Book My Free Call</button>
+      </div>
+
+      <button class="back" onclick="prevStep(7)">&#8592; Back</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="step" id="step-8">
+      <div class="success">
+        <div class="check-circle">&#10003;</div>
+        <h2>You're all set!</h2>
+        <p>[Agent Name] will be in touch within <strong>24 hours</strong> to confirm your call. Check your email for a confirmation.</p>
+        <div class="calendly-placeholder">
+          <strong>&#128279; Drop your Calendly or booking widget here</strong><br>
+          Replace this block with your embed code.
+        </div>
+        <button class="btn btn-navy" onclick="restart()">Start Over</button>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+<script>
+  const answers = { timeline:'', price:'', location:'', readiness:'', priority:'', buying:'' };
+  const answerKeys = ['','timeline','price','location','readiness','priority','buying'];
+  const TOTAL = 6;
+
+  function updateProgress(step) {
+    const pct = Math.min(((step - 1) / TOTAL) * 100, 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent =
+      step <= TOTAL ? `Step ${step} of ${TOTAL}` : 'Almost done!';
+  }
+
+  document.querySelectorAll('.options').forEach(group => {
+    group.querySelectorAll('.option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        group.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        const stepId = group.closest('.step').id.split('-')[1];
+        const btn = document.getElementById('next-' + stepId);
+        if (btn) btn.disabled = false;
+        const key = answerKeys[parseInt(stepId)];
+        if (key) answers[key] = opt.dataset.value;
+      });
+    });
+  });
+
+  function onLocationInput() {
+    const val = document.getElementById('locationInput').value.trim();
+    document.getElementById('next-3').disabled = val.length < 2;
+    answers.location = val;
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById('step-' + n);
+    if (el) { el.classList.remove('active'); void el.offsetWidth; el.classList.add('active'); }
+    updateProgress(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextStep(from) {
+    if (from === TOTAL) buildSummary();
+    showStep(from + 1);
+  }
+
+  function prevStep(from) { showStep(from - 1); }
+
+  function buildSummary() {
+    const pills = document.getElementById('summaryPills');
+    pills.innerHTML = '';
+    [
+      ['&#128197;', answers.timeline],
+      ['&#128176;', answers.price],
+      ['&#128205;', answers.location],
+      ['&#127968;', answers.readiness],
+      ['&#11088;',  answers.priority],
+      ['&#128663;', answers.buying],
+    ].forEach(([icon, val]) => {
+      if (!val) return;
+      const p = document.createElement('span');
+      p.className = 'pill';
+      p.innerHTML = icon + ' ' + val;
+      pills.appendChild(p);
+    });
+  }
+
+  function submitBooking() {
+    const name  = document.getElementById('bookName').value.trim();
+    const phone = document.getElementById('bookPhone').value.trim();
+    const email = document.getElementById('bookEmail').value.trim();
+    if (!name || !phone || !email) {
+      alert('Please fill in all three fields.');
+      return;
+    }
+    // Replace with your CRM/webhook:
+    // fetch('https://YOUR-WEBHOOK', { method:'POST', headers:{'Content-Type':'application/json'},
+    //   body: JSON.stringify({ name, phone, email, ...answers }) });
+    console.log('Lead:', { name, phone, email, ...answers });
+    showStep(8);
+  }
+
+  function restart() {
+    Object.keys(answers).forEach(k => answers[k] = '');
+    document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    document.querySelectorAll('[id^="next-"]').forEach(b => b.disabled = true);
+    ['locationInput','bookName','bookPhone','bookEmail'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    showStep(1);
+  }
+
+  updateProgress(1);
+</script>
+</body>
+</html>

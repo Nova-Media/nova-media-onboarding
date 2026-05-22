@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Adloom — AI Ad Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F4F3FF;--s:#fff;--bd:#E8E6F4;--bd2:#D4D0EE;
+  --p:#7C3AED;--p2:#5B21B6;--pl:#EDE9FF;
+  --tx:#0F0E1A;--mt:#6B7280;--dm:#9CA3AF;
+  --ok:#10B981;
+  --sh:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+  --r:16px;--rs:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+header{background:#fff;border-bottom:1px solid var(--bd);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--sh)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lmark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#7C3AED,#06B6D4);display:flex;align-items:center;justify-content:center}
+.lmark svg{width:16px;height:16px}
+.ltxt{font-size:19px;font-weight:800;letter-spacing:-.4px;color:var(--tx)}
+.ltxt em{color:var(--p);font-style:normal}
+.hbadge{font-size:12px;font-weight:600;color:var(--mt);background:var(--bg);border:1px solid var(--bd2);border-radius:20px;padding:5px 13px;display:flex;align-items:center;gap:7px}
+.hdot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+
+main{max-width:1200px;margin:0 auto;padding:56px 24px 100px}
+.hero{text-align:center;margin-bottom:48px}
+.htag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--p);background:var(--pl);border:1px solid rgba(124,58,237,.18);border-radius:20px;padding:5px 14px;margin-bottom:18px}
+.hero h1{font-size:48px;font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-bottom:14px}
+.hero h1 b{color:var(--p);font-weight:900}
+.hero p{font-size:17px;color:var(--mt);max-width:460px;margin:0 auto;line-height:1.6}
+
+.card{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:32px;box-shadow:var(--sh);margin-bottom:20px}
+.ct{font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sn{width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cs{font-size:13.5px;color:var(--mt);margin-bottom:22px;padding-left:36px}
+
+.urow{display:flex;gap:12px;margin-bottom:10px}
+.uwrap{flex:1;position:relative}
+.uico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--dm)}
+input[type="url"],input[type="text"]{width:100%;padding:14px 16px 14px 42px;background:var(--bg);border:1.5px solid var(--bd2);border-radius:var(--rs);font-size:15px;font-family:inherit;color:var(--tx);outline:none;transition:border-color .18s,box-shadow .18s}
+input[type="text"]{padding-left:16px}
+input::placeholder{color:var(--dm)}
+input:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(124,58,237,.11);background:#fff}
+.hint{font-size:12px;color:var(--dm);margin-top:6px}
+.field{margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--dm);margin-bottom:7px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--rs);font-family:inherit;font-weight:700;cursor:pointer;transition:all .18s}
+.btnp{background:var(--p);color:#fff;font-size:15px;padding:14px 26px;white-space:nowrap;box-shadow:0 4px 12px rgba(124,58,237,.28)}
+.btnp:hover:not(:disabled){background:var(--p2);transform:translateY(-1px);box-shadow:0 6px 18px rgba(124,58,237,.38)}
+.btnp:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btnfw{width:100%}
+.btno{background:#fff;border:1.5px solid var(--bd2);color:var(--mt);font-size:13px;padding:10px 18px}
+.btno:hover{border-color:var(--p);color:var(--p)}
+
+.errmsg{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:var(--rs);font-size:13.5px;margin-bottom:16px;background:#FEF2F2;border:1px solid #FECACA;color:#DC2626}
+.bstrip{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--bg);border:1px solid var(--bd);border-radius:var(--rs);margin-bottom:14px}
+.bfav{width:44px;height:44px;border-radius:10px;background:#fff;border:1px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden}
+.bfav img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.bnm{font-size:15px;font-weight:700}.burl{font-size:12px;color:var(--dm)}
+.bdsc{font-size:13.5px;color:var(--mt);line-height:1.5;margin-bottom:10px}
+.trow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.ktag{font-size:12px;font-weight:500;color:var(--p);background:var(--pl);border-radius:20px;padding:3px 11px}
+
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:rot .65s linear infinite;display:inline-block;flex-shrink:0}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* OUTPUT */
+.outhd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px}
+.outttl{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.outsub{font-size:13px;color:var(--mt);margin-top:3px}
+
+/* VARIATION LABELS */
+.var-explain{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:20px}
+.ve-item{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px 16px}
+.ve-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.ve-why{font-size:12px;color:var(--mt);line-height:1.5}
+
+/* AD GRID */
+.adgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.adtile{display:flex;flex-direction:column;gap:10px}
+.tmeta{display:flex;align-items:center;justify-content:space-between}
+.vlbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mt);display:flex;align-items:center;gap:6px}
+.vdot{width:8px;height:8px;border-radius:50%}
+.atag{font-size:11px;font-weight:600;color:var(--p);background:var(--pl);border-radius:20px;padding:2px 9px}
+
+/* FACEBOOK MOCKUP */
+.fbm{background:#F0F2F5;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.fbc{background:#fff}
+.fbhdr{display:flex;align-items:center;gap:10px;padding:10px 14px 8px}
+.fbav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--p),#06B6D4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700;flex-shrink:0;overflow:hidden}
+.fbav img{width:100%;height:100%;object-fit:cover}
+.fbnfo{flex:1;min-width:0}
+.fbpn{font-size:13px;font-weight:700;color:#050505}
+.fbsp{font-size:11px;color:#65676B}
+.fbmore{font-size:20px;color:#65676B;padding:0 4px;margin-left:auto;line-height:1;cursor:pointer}
+.fbimg{line-height:0;position:relative}
+.fbimg canvas{width:100%;height:auto;display:block}
+.lo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
+.lo .ls{width:32px;height:32px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite}
+.fbftr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#F0F2F5;border-top:1px solid #E4E6EB}
+.fblnk{flex:1;min-width:0}
+.fbdom{font-size:11px;color:#65676B;text-transform:uppercase;letter-spacing:.3px}
+.fbhl{font-size:13px;font-weight:700;color:#050505;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbctabtn{background:#E4E6EB;color:#050505;border:none;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+.fbreact{display:flex;border-top:1px solid #E4E6EB}
+.fbrb{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;background:none;border:none;color:#65676B;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;padding:7px 0;transition:background .15s}
+.fbrb:hover{background:#F2F2F2}
+
+.tacts{display:flex;gap:8px}
+.dlbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--p);color:#fff;border:none;border-radius:8px;padding:10px 0;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .18s}
+.dlbtn:hover{background:var(--p2);transform:translateY(-1px)}
+.cpbtn{background:#fff;border:1.5px solid var(--bd2);color:var(--mt);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .15s}
+.cpbtn:hover{border-color:var(--p);color:var(--p)}
+.cpbtn.ok{border-color:var(--ok);color:var(--ok);background:#F0FDF4}
+
+.lbox{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:56px;text-align:center;box-shadow:var(--sh)}
+.lbox .bs{width:44px;height:44px;border:3px solid var(--pl);border-top-color:var(--p);border-radius:50%;animation:rot .7s linear infinite;margin:0 auto 20px}
+.lbox h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.lbox p{color:var(--mt);font-size:14px}
+.hidden{display:none!important}
+@media(max-width:860px){.adgrid,.var-explain{grid-template-columns:1fr}.hero h1{font-size:32px}main{padding:36px 16px 80px}header{padding:0 20px}.urow{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">
+    <div class="lmark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+      </svg>
+    </div>
+    <span class="ltxt">Ad<em>loom</em></span>
+  </a>
+  <div class="hbadge"><span class="hdot"></span>GPT-4o · META Ads</div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="htag">✦ AI Ad Generator</div>
+    <h1>From URL to <b>launch-ready ads</b><br>in 30 seconds.</h1>
+    <p>Paste any website. We extract your brand and generate 3 distinct, high-converting META creatives instantly.</p>
+  </div>
+
+  <div class="card" id="card1">
+    <div class="ct"><div class="sn">1</div>Import your brand</div>
+    <div class="cs">Enter your website — we extract brand name, colors, and key messages automatically</div>
+    <div id="sb" class="errmsg hidden"></div>
+    <div class="urow">
+      <div class="uwrap">
+        <span class="uico">🔗</span>
+        <input id="urlInput" type="url" placeholder="https://yourbrand.com" autocomplete="off"/>
+      </div>
+      <button class="btn btnp" id="aBtn" onclick="analyze()"><span id="aTxt">Analyze Brand</span></button>
+    </div>
+    <div class="hint">Works with any site — real estate, roofing, law firms, restaurants, and more.</div>
+  </div>
+
+  <div class="card hidden" id="card2">
+    <div class="ct"><div class="sn">2</div>Brand detected — generate your ads</div>
+    <div class="cs">Review and add an optional offer angle, then generate 3 distinct ad variations</div>
+    <div class="bstrip">
+      <div class="bfav" id="favEl">🌐</div>
+      <div><div class="bnm" id="bName">—</div><div class="burl" id="bUrl">—</div></div>
+    </div>
+    <div class="bdsc" id="bDesc"></div>
+    <div class="trow" id="bTags"></div>
+    <div class="field">
+      <label>Ad angle / offer <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></label>
+      <input id="toneInput" type="text" placeholder="e.g. free estimate, price anchor, urgency, testimonial…"/>
+    </div>
+    <button class="btn btnp btnfw" id="gBtn" onclick="generate()"><span id="gTxt">✦ Generate 3 Ad Variations</span></button>
+  </div>
+
+  <div class="hidden" id="outSection">
+    <div class="outhd">
+      <div><div class="outttl">Your META Ads</div><div class="outsub">3 distinct layouts · 1080×1080 · Download-ready PNG</div></div>
+      <button class="btn btno" onclick="generate()">↺ Regenerate</button>
+    </div>
+
+    <!-- Explain the 3 formats -->
+    <div class="var-explain" id="varExplain">
+      <div class="ve-item">
+        <div class="ve-tag" style="color:#7C3AED">🎯 Variation 1 — Pain/Problem</div>
+        <div class="ve-why">Photo + heavy dark gradient overlay. Emotional, urgent. Speaks to the problem the customer has right now.</div>
+      </div>
+      <div class="ve-item">
+        <div class="ve-tag" style="color:#F59E0B">✨ Variation 2 — Trust/Aspiration</div>
+        <div class="ve-why">Photo background + floating white card. Dark text on white = max contrast. Feels premium, trustworthy.</div>
+      </div>
+      <div class="ve-item">
+        <div class="ve-tag" style="color:#10B981">⚡ Variation 3 — Offer/Urgency</div>
+        <div class="ve-why">Brand color left panel + photo right. Pattern interrupt — stops the scroll. Best for price anchoring and direct offers.</div>
+      </div>
+    </div>
+
+    <div id="outGrid"></div>
+  </div>
+</main>
+
+<script>
+const KEY='YOUR_OPENAI_API_KEY';
+let brand={};
+
+function showErr(m){const e=document.getElementById('sb');e.textContent='⚠ '+m;e.classList.remove('hidden')}
+function hideErr(){document.getElementById('sb').classList.add('hidden')}
+
+async function analyze(){
+  let url=document.getElementById('urlInput').value.trim();
+  if(!url){showErr('Please enter a website URL.');return}
+  if(!/^https?:\/\//.test(url))url='https://'+url;
+  document.getElementById('urlInput').value=url;
+  const btn=document.getElementById('aBtn'),txt=document.getElementById('aTxt');
+  btn.disabled=true;txt.innerHTML='<span class="spin"></span> Analyzing…';hideErr();
+  try{
+    const r=await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+    if(!r.ok)throw new Error('Could not reach that website.');
+    const d=await r.json();
+    if(!d.contents)throw new Error('Empty response — try a different URL.');
+    brand=extract(d.contents,url);renderBrand();
+    document.getElementById('card2').classList.remove('hidden');
+    document.getElementById('card2').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){showErr(e.message)}
+  finally{btn.disabled=false;txt.textContent='Analyze Brand'}
+}
+
+function extract(html,url){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const q=(s,a)=>{const e=doc.querySelector(s);return e?(a?e.getAttribute(a):e.textContent.trim()):''};
+  const origin=(()=>{try{return new URL(url).origin}catch{return''}})();
+  const host=(()=>{try{return new URL(url).hostname.replace('www.','')}catch{return url}})();
+  const name=q('meta[property="og:site_name"]','content')||q('title').split(/[|\-–]/)[0].trim()||host;
+  const desc=q('meta[property="og:description"]','content')||q('meta[name="description"]','content')||'';
+  const headline=q('meta[property="og:title"]','content')||q('h1')||'';
+  const subs=[...Array.from(doc.querySelectorAll('h2')).slice(0,5),...Array.from(doc.querySelectorAll('h3')).slice(0,4)].map(e=>e.textContent.trim()).filter(Boolean).slice(0,6);
+  const body=Array.from(doc.querySelectorAll('p')).slice(0,8).map(e=>e.textContent.trim()).filter(t=>t.length>25).join(' ').slice(0,500);
+  const themeColor=q('meta[name="theme-color"]','content')||'';
+  let fav=q('link[rel="icon"]','href')||q('link[rel="shortcut icon"]','href')||'/favicon.ico';
+  if(!fav.startsWith('http'))fav=origin+(fav.startsWith('/')?'':'/')+fav;
+  return{name:name.slice(0,70),desc:desc.slice(0,260),headline:headline.slice(0,110),subs,body,themeColor,fav,url};
+}
+
+function renderBrand(){
+  document.getElementById('bName').textContent=brand.name;
+  document.getElementById('bUrl').textContent=brand.url;
+  document.getElementById('bDesc').textContent=brand.desc||brand.headline||'';
+  const tags=document.getElementById('bTags');tags.innerHTML='';
+  brand.subs.slice(0,4).forEach(s=>{const sp=document.createElement('span');sp.className='ktag';sp.textContent=s.slice(0,40);tags.appendChild(sp)});
+  const favEl=document.getElementById('favEl'),img=new Image();
+  img.onload=()=>{favEl.innerHTML='';favEl.appendChild(img);img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:10px'};
+  img.src=brand.fav;
+}
+
+async function generate(){
+  if(!brand.name){alert('Analyze a website first.');return}
+  const tone=document.getElementById('toneInput').value.trim();
+  const btn=document.getElementById('gBtn'),txt=document.getElementById('gTxt');
+  btn.disabled=true;txt.innerHTML='<span class="spin"></span> Generating…';
+  const out=document.getElementById('outSection'),grid=document.getElementById('outGrid');
+  grid.innerHTML=`<div class="lbox"><div class="bs"></div><h3>Crafting 3 distinct variations…</h3><p>GPT-4o is writing conversion-optimised copy for ${brand.name}</p></div>`;
+  out.classList.remove('hidden');out.scrollIntoView({behavior:'smooth',block:'start'});
+
+  let data;
+  try{data=await callGPT(brand,tone)}
+  catch(e){grid.innerHTML=`<div class="lbox"><p style="color:#DC2626">⚠ ${e.message}</p></div>`;btn.disabled=false;txt.textContent='✦ Generate 3 Ad Variations';return}
+
+  try{await document.fonts.ready}catch(_){}
+  await new Promise(r=>setTimeout(r,80));
+
+  try{await renderOutput(data)}
+  catch(e){grid.innerHTML=`<div class="lbox"><p style="color:#DC2626">⚠ Render error: ${e.message}</p></div>`;console.error(e)}
+  btn.disabled=false;txt.textContent='✦ Generate 3 Ad Variations';
+}
+
+async function callGPT(b,tone){
+  const prompt=`You are an expert META ads strategist trained on high-spend conversion data.
+
+Brand: ${b.name} | ${b.url}
+Description: ${b.desc}
+Tagline: ${b.headline}
+Key messages: ${b.subs.join(' | ')}
+${b.themeColor?`Website brand color: ${b.themeColor}`:''}
+${tone?`Requested angle: ${tone}`:''}
+
+Create 3 META image ads — each for a DIFFERENT layout format:
+
+AD 1 — PAIN/PROBLEM (overlay style):
+Headline: ALL CAPS, 5–7 words, speaks directly to the pain or problem. Examples: "TIRED OF LEAKS RUINING YOUR HOME?", "STILL OVERPAYING FOR YOUR MORTGAGE?", "MISSING OUT ON HOME EQUITY?"
+Body: 1 sentence, empathise then pivot to solution, max 14 words.
+CTA: Urgency-focused, 2–4 words. e.g. "Fix It Today", "Get Relief Now"
+photoKeyword: dramatic or emotional Unsplash search term (e.g. "stressed homeowner", "leaking roof damage", "frustrated couple house")
+
+AD 2 — ASPIRATION/RESULT (white card style):
+Headline: ALL CAPS, 5–7 words, paints the dream outcome. Examples: "YOUR DREAM HOME IS WITHIN REACH", "SELL FOR TOP DOLLAR GUARANTEED", "THE KITCHEN YOU ALWAYS WANTED"
+Body: 1 sentence, outcome-focused, social-proof tone, max 14 words.
+CTA: Aspirational, 2–4 words. e.g. "See What's Possible", "Start Today"
+photoKeyword: beautiful aspirational Unsplash search term (e.g. "luxury home exterior curb appeal", "happy family dream home", "modern luxury kitchen interior")
+
+AD 3 — DIRECT OFFER/URGENCY (split panel style):
+Headline: ALL CAPS, 5–7 words, price anchor or specific bold offer. Examples: "FREE ROOF ESTIMATE THIS WEEK", "HOMES SOLD IN 14 DAYS FLAT", "KITCHENS FROM $7,500 INSTALLED"
+Body: 1 sentence, specifics and urgency, max 14 words.
+CTA: Action-trigger, 2–4 words. e.g. "Claim Free Estimate", "Book Now", "Limited Spots"
+photoKeyword: professional/clean Unsplash term (e.g. "professional contractor home", "realtor selling house sign", "modern home renovation complete")
+
+${b.themeColor?`Use ${b.themeColor} as primaryColor.`:'Suggest a strong, industry-appropriate primaryColor hex.'}
+Suggest a secondaryColor (accent or complementary shade, not too similar to primary).
+
+Return ONLY this JSON — no markdown, no commentary:
+{"primaryColor":"#hex","secondaryColor":"#hex","ads":[{"headline":"...","body":"...","cta":"...","angle":"Pain","photoKeyword":"..."},{"headline":"...","body":"...","cta":"...","angle":"Aspiration","photoKeyword":"..."},{"headline":"...","body":"...","cta":"...","angle":"Offer","photoKeyword":"..."}]}`;
+
+  const res=await fetch('https://api.openai.com/v1/chat/completions',{
+    method:'POST',
+    headers:{'Authorization':`Bearer ${KEY}`,'Content-Type':'application/json'},
+    body:JSON.stringify({model:'gpt-4o',max_tokens:800,temperature:0.8,response_format:{type:'json_object'},
+      messages:[{role:'system',content:'You are a META ads expert. Return only the requested JSON.'},{role:'user',content:prompt}]})
+  });
+  if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error?.message||`API error ${res.status}`)}
+  const d=await res.json();
+  return JSON.parse(d.choices[0]?.message?.content||'{}');
+}
+
+/* ── PHOTO LOADING ── */
+async function loadPhoto(keyword){
+  try{
+    const q=encodeURIComponent(keyword.trim().replace(/\s+/g,','));
+    const unsplashUrl=`https://source.unsplash.com/1080x1080/?${q}`;
+    const proxyUrl=`https://api.allorigins.win/raw?url=${encodeURIComponent(unsplashUrl)}`;
+    const ctrl=new AbortController();
+    const tid=setTimeout(()=>ctrl.abort(),12000);
+    const res=await fetch(proxyUrl,{signal:ctrl.signal});
+    clearTimeout(tid);
+    if(!res.ok)throw new Error('fetch failed');
+    const blob=await res.blob();
+    if(!blob.type.startsWith('image/'))throw new Error('not image');
+    const objUrl=URL.createObjectURL(blob);
+    return await new Promise(resolve=>{
+      const img=new Image();
+      img.onload=()=>{URL.revokeObjectURL(objUrl);resolve(img)};
+      img.onerror=()=>{URL.revokeObjectURL(objUrl);resolve(null)};
+      img.src=objUrl;
+      setTimeout(()=>resolve(null),5000);
+    });
+  }catch{return null}
+}
+
+/* ── OUTPUT ── */
+const VARS=[
+  {label:'Pain / Problem',dot:'#7C3AED'},
+  {label:'Trust / Aspiration',dot:'#F59E0B'},
+  {label:'Direct Offer',dot:'#10B981'},
+];
+const DRAW_FNS=['drawPain','drawTrust','drawOffer'];
+
+async function renderOutput(data){
+  const grid=document.getElementById('outGrid');
+  grid.className='adgrid';grid.innerHTML='';
+  const colors={primary:validHex(data.primaryColor)||'#7C3AED',secondary:validHex(data.secondaryColor)||'#06B6D4'};
+  const ads=(data.ads||[]).slice(0,3);
+
+  const canvases=[],loaders=[];
+  ads.forEach((ad,i)=>{
+    const v=VARS[i];
+    const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1080;
+    drawPlaceholder(canvas,colors);
+    canvases.push(canvas);
+
+    const tile=document.createElement('div');tile.className='adtile';
+    const meta=document.createElement('div');meta.className='tmeta';
+    meta.innerHTML=`<div class="vlbl"><span class="vdot" style="background:${v.dot}"></span>${v.label}</div><span class="atag">${ad.angle||''}</span>`;
+
+    const fb=makeFB(canvas,ad,brand,true);
+    loaders.push(fb.querySelector('.lo'));
+
+    const acts=document.createElement('div');acts.className='tacts';
+    const dl=document.createElement('button');dl.className='dlbtn';dl.innerHTML='&#8595; Download PNG';
+    dl.addEventListener('click',()=>dlCanvas(canvas,`adloom-v${i+1}.png`));
+    const cp=document.createElement('button');cp.className='cpbtn';cp.textContent='⧉ Copy';
+    const ft=`${ad.headline||''}\n\n${ad.body||''}\n\n${ad.cta||''}`;
+    cp.addEventListener('click',()=>copyTxt(cp,ft));
+    acts.appendChild(dl);acts.appendChild(cp);
+
+    tile.appendChild(meta);tile.appendChild(fb);tile.appendChild(acts);
+    grid.appendChild(tile);
+  });
+
+  // Load all photos in parallel
+  await Promise.all(ads.map(async(ad,i)=>{
+    const keyword=ad.photoKeyword||'professional business service';
+    const photo=await loadPhoto(keyword);
+    if(i===0)drawPain(canvases[0],ad,colors,brand.name,photo);
+    else if(i===1)drawTrust(canvases[1],ad,colors,brand.name,photo);
+    else drawOffer(canvases[2],ad,colors,brand.name,photo);
+    if(loaders[i])loaders[i].remove();
+  }));
+}
+
+function makeFB(canvas,ad,brand,showLoader){
+  const wrap=document.createElement('div');wrap.className='fbm';
+  const card=document.createElement('div');card.className='fbc';
+  const hdr=document.createElement('div');hdr.className='fbhdr';
+  const av=document.createElement('div');av.className='fbav';
+  av.textContent=(brand.name||'B').charAt(0).toUpperCase();
+  if(brand.fav){const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{av.innerHTML='';av.appendChild(img);img.style.cssText='width:100%;height:100%;object-fit:cover'};img.src=brand.fav}
+  const info=document.createElement('div');info.className='fbnfo';
+  info.innerHTML=`<div class="fbpn">${brand.name||'Brand'}</div><div class="fbsp">Sponsored · 🌐</div>`;
+  const more=document.createElement('div');more.className='fbmore';more.textContent='···';
+  hdr.appendChild(av);hdr.appendChild(info);hdr.appendChild(more);
+  const imgWrap=document.createElement('div');imgWrap.className='fbimg';
+  imgWrap.appendChild(canvas);
+  if(showLoader){const lo=document.createElement('div');lo.className='lo';lo.innerHTML='<div class="ls"></div>';imgWrap.appendChild(lo)}
+  const ftr=document.createElement('div');ftr.className='fbftr';
+  const domain=(()=>{try{return new URL(brand.url).hostname.replace('www.','')}catch{return brand.url}})();
+  const lnk=document.createElement('div');lnk.className='fblnk';
+  lnk.innerHTML=`<div class="fbdom">${domain}</div><div class="fbhl">${ad.headline||''}</div>`;
+  const ctaBtn=document.createElement('button');ctaBtn.className='fbctabtn';ctaBtn.textContent=ad.cta||'Learn More';
+  ftr.appendChild(lnk);ftr.appendChild(ctaBtn);
+  const react=document.createElement('div');react.className='fbreact';
+  ['👍 Like','💬 Comment','↗ Share'].forEach(r=>{const b=document.createElement('button');b.className='fbrb';b.textContent=r;react.appendChild(b)});
+  card.appendChild(hdr);card.appendChild(imgWrap);card.appendChild(ftr);card.appendChild(react);
+  wrap.appendChild(card);return wrap;
+}
+
+/* ──────────────────────────────────────────
+   CANVAS LAYOUTS
+   Three genuinely different compositions
+   based on META ad research best practices
+────────────────────────────────────────── */
+
+// Helper: draw photo cover-fit
+function drawBg(ctx,W,H,photo,colors){
+  if(photo){
+    const sc=Math.max(W/photo.width,H/photo.height);
+    const sw=photo.width*sc,sh=photo.height*sc;
+    ctx.drawImage(photo,(W-sw)/2,(H-sh)/2,sw,sh);
+  }else{
+    const g=ctx.createLinearGradient(0,0,W*.7,H);
+    g.addColorStop(0,colors.primary);g.addColorStop(1,dk(colors.primary,55));
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const m=ctx.createRadialGradient(W,0,0,W,0,W*.9);
+    m.addColorStop(0,rgba(colors.secondary,.3));m.addColorStop(1,'transparent');
+    ctx.fillStyle=m;ctx.fillRect(0,0,W,H);
+  }
+}
+
+// Helper: film grain
+function addGrain(ctx,W,H,amt){
+  try{
+    const id=ctx.getImageData(0,0,W,H),px=id.data;
+    for(let i=0;i<px.length;i+=4){const n=(Math.random()-.5)*amt;px[i]=clamp(px[i]+n);px[i+1]=clamp(px[i+1]+n);px[i+2]=clamp(px[i+2]+n)}
+    ctx.putImageData(id,0,0);
+  }catch{}
+}
+
+/* ── V1: PAIN — full photo, heavy bottom gradient, white text ── */
+function drawPain(canvas,ad,colors,brandName,photo){
+  const ctx=canvas.getContext('2d');const W=1080,H=1080,PAD=84,TW=W-PAD*2;
+
+  drawBg(ctx,W,H,photo,colors);
+
+  // Subtle top vignette
+  const tv=ctx.createLinearGradient(0,0,0,H*.32);
+  tv.addColorStop(0,'rgba(0,0,0,.5)');tv.addColorStop(1,'transparent');
+  ctx.fillStyle=tv;ctx.fillRect(0,0,W,H*.32);
+
+  // Heavy bottom gradient — this is where text lives
+  const bv=ctx.createLinearGradient(0,H*.28,0,H);
+  bv.addColorStop(0,'transparent');
+  bv.addColorStop(.3,'rgba(0,0,0,.58)');
+  bv.addColorStop(.75,'rgba(0,0,0,.88)');
+  bv.addColorStop(1,'rgba(0,0,0,.96)');
+  ctx.fillStyle=bv;ctx.fillRect(0,0,W,H);
+
+  addGrain(ctx,W,H,16);
+
+  // Brand color thin top bar
+  ctx.fillStyle=colors.primary;ctx.fillRect(0,0,W,10);
+
+  // Brand name — top left, small
+  ctx.font='600 24px Inter,sans-serif';
+  ctx.fillStyle='rgba(255,255,255,.65)';ctx.textAlign='left';
+  ctx.fillText(brandName.toUpperCase(),PAD,54);
+
+  // Measure headline
+  ctx.font='900 82px Inter,sans-serif';
+  const hL=wt(ctx,ad.headline||'',TW),hLH=94,hH=hL.length*hLH;
+
+  // Measure body
+  ctx.font='400 34px Inter,sans-serif';
+  const bL=wt(ctx,ad.body||'',TW),bLH=48,bH=bL.length*bLH;
+
+  // CTA sizing
+  ctx.font='700 28px Inter,sans-serif';
+  const ctaTxt=(ad.cta||'Learn More').toUpperCase();
+  const ctaW=ctx.measureText(ctaTxt).width+68,ctaH=68;
+
+  // Layout from bottom up
+  const botPad=78,g1=24,g2=44;
+  const total=hH+g1+bH+g2+ctaH;
+  const sy=H-botPad-total;
+
+  // Headline — white, bold
+  ctx.font='900 82px Inter,sans-serif';
+  ctx.fillStyle='#FFFFFF';ctx.textAlign='left';
+  hL.forEach((l,i)=>ctx.fillText(l,PAD,sy+i*hLH));
+
+  // Body — slightly muted white
+  ctx.font='400 34px Inter,sans-serif';
+  ctx.fillStyle='rgba(255,255,255,.8)';
+  bL.forEach((l,i)=>ctx.fillText(l,PAD,sy+hH+g1+i*bLH));
+
+  // CTA — brand color button, no shadow tricks
+  const ctaY=sy+hH+g1+bH+g2;
+  rrect(ctx,PAD,ctaY,ctaW,ctaH,14,colors.primary);
+  ctx.font='700 28px Inter,sans-serif';
+  ctx.fillStyle='#fff';ctx.textAlign='center';
+  ctx.fillText(ctaTxt,PAD+ctaW/2,ctaY+ctaH/2+10);
+}
+
+/* ── V2: TRUST — photo bg, floating white card, dark text ── */
+function drawTrust(canvas,ad,colors,brandName,photo){
+  const ctx=canvas.getContext('2d');const W=1080,H=1080;
+
+  drawBg(ctx,W,H,photo,colors);
+
+  // Lighter overlay — let the photo breathe, card handles contrast
+  const ov=ctx.createLinearGradient(0,0,0,H);
+  ov.addColorStop(0,'rgba(0,0,0,.18)');ov.addColorStop(.5,'rgba(0,0,0,.28)');ov.addColorStop(1,'rgba(0,0,0,.42)');
+  ctx.fillStyle=ov;ctx.fillRect(0,0,W,H);
+
+  addGrain(ctx,W,H,12);
+
+  // Brand color bar top
+  ctx.fillStyle=colors.primary;ctx.fillRect(0,0,W,10);
+
+  // Brand name top (visible over lighter overlay)
+  ctx.font='600 24px Inter,sans-serif';
+  ctx.fillStyle='rgba(255,255,255,.72)';ctx.textAlign='left';
+  ctx.fillText(brandName.toUpperCase(),76,54);
+
+  // ── WHITE CARD ──
+  const CARD_X=64,CARD_W=W-128;
+  const ACCENT=8,HP=44,VP=50,G1=16,G2=20,BOT=38;
+  const CONT_X=CARD_X+ACCENT+VP,CONT_W=CARD_W-ACCENT-VP*2;
+
+  // Measure text inside card
+  ctx.font='800 60px Inter,sans-serif';
+  const hL=wt(ctx,ad.headline||'',CONT_W),hLH=72,hH=hL.length*hLH;
+  ctx.font='400 28px Inter,sans-serif';
+  const bL=wt(ctx,ad.body||'',CONT_W),bLH=40,bH=bL.length*bLH;
+  ctx.font='700 24px Inter,sans-serif';
+  const ctaTxt=(ad.cta||'Learn More').toUpperCase();
+  const ctaW=ctx.measureText(ctaTxt).width+52,ctaH=56;
+
+  const CARD_H=HP+hH+G1+bH+G2+ctaH+BOT;
+  const CARD_Y=H-72-CARD_H;
+
+  // Card shadow
+  ctx.save();
+  ctx.shadowColor='rgba(0,0,0,.32)';ctx.shadowBlur=48;ctx.shadowOffsetY=12;
+  rrect(ctx,CARD_X,CARD_Y,CARD_W,CARD_H,18,'rgba(255,255,255,.97)');
+  ctx.restore();
+
+  // Draw card (no shadow)
+  rrect(ctx,CARD_X,CARD_Y,CARD_W,CARD_H,18,'rgba(255,255,255,.97)');
+
+  // Brand color left accent bar
+  ctx.fillStyle=colors.primary;
+  // Clip to card shape then draw accent
+  ctx.save();
+  ctx.beginPath();
+  // left portion only — simple rect since accent is on edge
+  ctx.rect(CARD_X,CARD_Y,ACCENT,CARD_H);
+  ctx.fillStyle=colors.primary;
+  ctx.fill();
+  ctx.restore();
+  // Round the top-left/bottom-left of accent to match card
+  // (Drawn as part of rrect above — accent fills left edge)
+
+  // Top color stripe inside card (thin, full width)
+  ctx.fillStyle=rgba(colors.primary,0.06);
+  ctx.fillRect(CARD_X+ACCENT,CARD_Y,CARD_W-ACCENT,3);
+
+  const TY=CARD_Y+HP;
+
+  // Headline — dark on white, high contrast
+  ctx.font='800 60px Inter,sans-serif';
+  ctx.fillStyle='#0F0E1A';ctx.textAlign='left';
+  hL.forEach((l,i)=>ctx.fillText(l,CONT_X,TY+i*hLH));
+
+  // Body — gray
+  ctx.font='400 28px Inter,sans-serif';
+  ctx.fillStyle='#6B7280';
+  bL.forEach((l,i)=>ctx.fillText(l,CONT_X,TY+hH+G1+i*bLH));
+
+  // CTA inside card — brand color button
+  const CY=TY+hH+G1+bH+G2;
+  rrect(ctx,CONT_X,CY,ctaW,ctaH,10,colors.primary);
+  ctx.font='700 24px Inter,sans-serif';
+  ctx.fillStyle='#fff';ctx.textAlign='center';
+  ctx.fillText(ctaTxt,CONT_X+ctaW/2,CY+ctaH/2+8);
+}
+
+/* ── V3: OFFER — brand color left panel + photo right ── */
+function drawOffer(canvas,ad,colors,brandName,photo){
+  const ctx=canvas.getContext('2d');const W=1080,H=1080;
+  const SPLIT=Math.round(W*.44);// 44% left = 475px
+
+  // RIGHT: photo
+  if(photo){
+    ctx.save();
+    ctx.beginPath();ctx.rect(SPLIT,0,W-SPLIT,H);ctx.clip();
+    const sc=Math.max((W-SPLIT)/photo.width,H/photo.height);
+    const sw=photo.width*sc,sh=photo.height*sc;
+    // Centre the photo in the right panel
+    const ox=SPLIT+((W-SPLIT)-sw)/2;
+    ctx.drawImage(photo,ox,(H-sh)/2,sw,sh);
+    ctx.restore();
+    // Blend the photo into the left panel (feather left edge)
+    const blend=ctx.createLinearGradient(SPLIT,0,SPLIT+150,0);
+    blend.addColorStop(0,colors.primary);blend.addColorStop(1,'transparent');
+    ctx.fillStyle=blend;ctx.fillRect(SPLIT,0,150,H);
+    // Darken photo slightly for professionalism
+    ctx.save();
+    ctx.beginPath();ctx.rect(SPLIT,0,W-SPLIT,H);ctx.clip();
+    ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(SPLIT,0,W-SPLIT,H);
+    ctx.restore();
+  }else{
+    // Fallback right panel
+    const rg=ctx.createLinearGradient(SPLIT,0,W,H);
+    rg.addColorStop(0,dk(colors.primary,25));rg.addColorStop(1,dk(colors.primary,50));
+    ctx.fillStyle=rg;ctx.fillRect(SPLIT,0,W-SPLIT,H);
+  }
+
+  // LEFT: brand color panel
+  const lg=ctx.createLinearGradient(0,0,SPLIT,H);
+  lg.addColorStop(0,lt(colors.primary,8));lg.addColorStop(1,dk(colors.primary,18));
+  ctx.fillStyle=lg;ctx.fillRect(0,0,SPLIT,H);
+
+  // Subtle horizontal line texture in panel
+  ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;
+  for(let y=40;y<H;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(SPLIT,y);ctx.stroke()}
+
+  // Giant faint initial letter in panel
+  ctx.save();
+  ctx.beginPath();ctx.rect(0,0,SPLIT,H);ctx.clip();
+  ctx.font='900 460px Inter,sans-serif';
+  ctx.fillStyle='rgba(255,255,255,.07)';
+  ctx.textAlign='right';ctx.textBaseline='bottom';
+  ctx.fillText(brandName.charAt(0).toUpperCase(),SPLIT+20,H+20);
+  ctx.restore();ctx.textBaseline='alphabetic';
+
+  addGrain(ctx,W,H,12);
+
+  const LP=72,TW=SPLIT-LP-36;// text width inside left panel
+
+  // Brand name top of panel
+  ctx.font='600 22px Inter,sans-serif';
+  ctx.fillStyle='rgba(255,255,255,.6)';ctx.textAlign='left';
+  ctx.fillText(brandName.toUpperCase(),LP,66);
+  ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(LP,82,38,3);
+
+  // Measure headline
+  ctx.font='900 64px Inter,sans-serif';
+  const hL=wt(ctx,ad.headline||'',TW),hLH=76,hH=hL.length*hLH;
+
+  // Measure body
+  ctx.font='400 27px Inter,sans-serif';
+  const bL=wt(ctx,ad.body||'',TW),bLH=38,bH=bL.length*bLH;
+
+  // CTA
+  ctx.font='700 24px Inter,sans-serif';
+  const ctaTxt=(ad.cta||'Learn More').toUpperCase();
+  const ctaW=Math.min(ctx.measureText(ctaTxt).width+52,TW),ctaH=58;
+
+  const G1=22,G2=36;
+  const total=hH+G1+bH+G2+ctaH;
+  const sy=(H-total)/2;// vertically centred
+
+  // Headline — white
+  ctx.font='900 64px Inter,sans-serif';
+  ctx.fillStyle='#FFFFFF';ctx.textAlign='left';
+  hL.forEach((l,i)=>ctx.fillText(l,LP,sy+i*hLH));
+
+  // Body
+  ctx.font='400 27px Inter,sans-serif';
+  ctx.fillStyle='rgba(255,255,255,.78)';
+  bL.forEach((l,i)=>ctx.fillText(l,LP,sy+hH+G1+i*bLH));
+
+  // CTA — white pill, brand color text (reversed for contrast)
+  const CY=sy+hH+G1+bH+G2;
+  pill(ctx,LP,CY,ctaW,ctaH,'rgba(255,255,255,.95)');
+  ctx.font='700 24px Inter,sans-serif';
+  ctx.fillStyle=colors.primary;ctx.textAlign='center';
+  ctx.fillText(ctaTxt,LP+ctaW/2,CY+ctaH/2+8);
+
+  // Sponsored — bottom right of photo area
+  ctx.font='400 18px Inter,sans-serif';
+  ctx.fillStyle='rgba(255,255,255,.28)';ctx.textAlign='right';
+  ctx.fillText('Sponsored',W-36,H-30);
+}
+
+/* ── HELPERS ── */
+function drawPlaceholder(canvas,colors){
+  const ctx=canvas.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,0,1080);
+  g.addColorStop(0,dk(colors.primary,20));g.addColorStop(1,dk(colors.primary,55));
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,1080);
+}
+
+function wt(ctx,text,maxW){
+  if(!text)return[''];
+  const words=text.split(' '),lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}
+  if(cur)lines.push(cur);return lines;
+}
+
+function pill(ctx,x,y,w,h,color){
+  const r=h/2;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();ctx.fillStyle=color;ctx.fill();
+}
+
+function rrect(ctx,x,y,w,h,r,color){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();ctx.fillStyle=color;ctx.fill();
+}
+
+function clamp(v){return Math.min(255,Math.max(0,Math.round(v)))}
+function hexToRgb(hex){hex=hex.replace('#','');if(hex.length===3)hex=hex.split('').map(c=>c+c).join('');const n=parseInt(hex,16);return[(n>>16)&255,(n>>8)&255,n&255]}
+function dk(hex,a){try{const[r,g,b]=hexToRgb(hex);return'#'+[r,g,b].map(c=>Math.max(0,c-a).toString(16).padStart(2,'0')).join('')}catch{return hex}}
+function lt(hex,a){try{const[r,g,b]=hexToRgb(hex);return'#'+[r,g,b].map(c=>Math.min(255,c+a).toString(16).padStart(2,'0')).join('')}catch{return hex}}
+function rgba(hex,op){try{const[r,g,b]=hexToRgb(hex);return`rgba(${r},${g},${b},${op})`}catch{return`rgba(124,58,237,${op})`}}
+function validHex(h){return typeof h==='string'&&/^#[0-9a-f]{3,6}$/i.test(h.trim())?h.trim():null}
+
+function dlCanvas(canvas,name){
+  try{const a=document.createElement('a');a.download=name;a.href=canvas.toDataURL('image/png');a.click()}
+  catch{alert('Right-click the ad image → Save Image As to download.')}
+}
+async function copyTxt(btn,text){
+  try{await navigator.clipboard.writeText(text);btn.textContent='✓ Copied';btn.classList.add('ok');setTimeout(()=>{btn.textContent='⧉ Copy';btn.classList.remove('ok')},2000)}
+  catch{alert(text)}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Your Home's Value | Free Seller Consultation</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0f1f3d;
+      --gold:   #c9a84c;
+      --light:  #f5f5f3;
+      --white:  #ffffff;
+      --gray:   #6b7280;
+      --border: #e2e2e0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--light);
+      color: var(--navy);
+    }
+
+    /* ── LAYOUT ── */
+    .page {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--navy);
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    }
+
+    .logo-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .badge {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 2px;
+      opacity: 0.85;
+    }
+
+    /* ── MAIN TWO-COLUMN ── */
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+
+    /* LEFT — copy */
+    .copy {
+      background: var(--white);
+      padding: 56px 52px 48px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .subhead {
+      font-family: 'Arial', sans-serif;
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 1.65;
+      margin-bottom: 36px;
+      max-width: 400px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .benefits {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.9rem;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .check {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .check svg { width: 10px; height: 10px; }
+
+    .trust {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-item {
+      text-align: center;
+    }
+
+    .trust-item .num {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .trust-item .label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.68rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .trust-sep {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+    }
+
+    /* RIGHT — calendar */
+    .calendar-panel {
+      background: var(--light);
+      padding: 56px 44px 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cal-header {
+      margin-bottom: 24px;
+    }
+
+    .cal-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .cal-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .cal-sub {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-top: 6px;
+    }
+
+    /* Calendar placeholder box */
+    .cal-placeholder {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      flex: 1;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle grid pattern */
+    .cal-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.4;
+    }
+
+    .cal-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--navy);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .cal-icon svg { width: 26px; height: 26px; }
+
+    .cal-placeholder-text {
+      text-align: center;
+      z-index: 1;
+    }
+
+    .cal-placeholder-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .cal-placeholder-text span {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .cal-note {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      color: var(--gray);
+      text-align: center;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .dot { width: 6px; height: 6px; background: #22c55e; border-radius: 50%; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      header { padding: 14px 20px; }
+      main { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+      .copy { padding: 36px 24px 32px; border-right: none; border-bottom: 1px solid var(--border); }
+      .calendar-panel { padding: 32px 24px; }
+      .cal-placeholder { min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div>
+          <div class="logo-text">Nova Realty Group</div>
+          <div class="logo-sub">Residential &amp; Luxury</div>
+        </div>
+      </div>
+      <div class="badge">Free Consultation</div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+      <!-- LEFT: COPY -->
+      <section class="copy">
+        <p class="eyebrow">Thinking of Selling?</p>
+        <h1>Find Out What Your<br>Home Is Worth <span>Today</span></h1>
+        <div class="divider"></div>
+        <p class="subhead">
+          Get a free, no-obligation home valuation from a local expert — and a clear plan to sell for top dollar, on your timeline.
+        </p>
+        <ul class="benefits">
+          <li>
+            <span class="check">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Accurate home valuation using live market data
+          </li>
+          <li>
+            <span class="check">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Custom pricing strategy to maximize your sale price
+          </li>
+          <li>
+            <span class="check">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Zero pressure — just clear, honest advice
+          </li>
+        </ul>
+        <div class="trust">
+          <div class="trust-item">
+            <div class="num">$240M+</div>
+            <div class="label">Sold</div>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <div class="num">98%</div>
+            <div class="label">List-to-Sale</div>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <div class="num">500+</div>
+            <div class="label">Homes Sold</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: CALENDAR -->
+      <section class="calendar-panel">
+        <div class="cal-header">
+          <div class="cal-title">Book Your<br>Qualification Call</div>
+          <div class="cal-sub">Select a time below to speak with one of our agents and find out if you qualify to sell with us.</div>
+        </div>
+
+        <!-- Calendar embed goes here -->
+        <div class="cal-placeholder">
+          <div class="cal-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+              <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+            </svg>
+          </div>
+          <div class="cal-placeholder-text">
+            <strong>Calendly Booking Coming Here</strong>
+            <span>Your Calendly scheduling link will be embedded in this space</span>
+          </div>
+        </div>
+
+        <div class="cal-note">
+          <div class="dot"></div>
+          Powered by Calendly &nbsp;·&nbsp; Appointments in your timezone
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
